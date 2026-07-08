@@ -1,0 +1,197 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ─── Self-hosted Food Truck font ─── */
+@font-face {
+  font-family: "Food Truck";
+  src: url("/fonts/food-truck-signage.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ─── Tailwind theme tokens ─── */
+@theme inline {
+  /* Fonts */
+  --font-sans: "ff-ernestine-pro", sans-serif;
+  --font-heading: "ruddy", sans-serif;
+  --font-display: "Food Truck", sans-serif;
+
+  /* Earth's Best brand colors */
+  --color-eb-yellow:      rgb(255, 238, 174); /* page bg, hero bg — bg-yellow-200 */
+  --color-eb-brown:       rgb(104, 48, 40);   /* primary text/headings */
+  --color-eb-cream:       rgb(253, 246, 241); /* shop-by-cat, product carousel — bg-orange-50 */
+  --color-eb-peach:       rgb(252, 236, 227); /* cards, inner sections — bg-orange-100 */
+  --color-eb-yellow-soft: rgb(255, 244, 201); /* recipe buttons — bg-yellow-100 */
+  --color-eb-purple:      rgb(222, 171, 216); /* start solids — bg-purple-200 */
+  --color-eb-navy:        rgb(18, 75, 138);   /* join family card — bg-blue-900 */
+  --color-eb-gold:        rgb(245, 199, 25);  /* footer bg */
+  --color-eb-pink:        rgb(254, 205, 211); /* Non-GMO pill */
+  --color-eb-blue-light:  rgb(219, 239, 254); /* Organic farming pill */
+  --color-eb-green-light: rgb(212, 239, 216); /* Organic ingredients pill */
+  --color-eb-teal:        rgb(62, 183, 185);  /* Join heading accent */
+
+  /* shadcn tokens mapped to EB brand */
+  --color-background: var(--color-eb-yellow);
+  --color-foreground: var(--color-eb-brown);
+  --color-primary:    var(--color-eb-brown);
+  --color-primary-foreground: rgb(255, 238, 174);
+  --color-muted:      var(--color-eb-cream);
+  --color-muted-foreground: rgb(104, 48, 40);
+  --color-card:       rgb(255, 255, 255);
+  --color-card-foreground: var(--color-eb-brown);
+  --color-border:     rgba(104, 48, 40, 0.2);
+  --color-ring:       var(--color-eb-brown);
+
+  --color-sidebar-ring: var(--color-eb-brown);
+  --color-sidebar-border: rgba(104, 48, 40, 0.2);
+  --color-sidebar-accent-foreground: var(--color-eb-brown);
+  --color-sidebar-accent: var(--color-eb-cream);
+  --color-sidebar-primary-foreground: rgb(255, 238, 174);
+  --color-sidebar-primary: var(--color-eb-brown);
+  --color-sidebar-foreground: var(--color-eb-brown);
+  --color-sidebar: var(--color-eb-cream);
+  --color-chart-1: var(--color-eb-yellow);
+  --color-chart-2: var(--color-eb-brown);
+  --color-chart-3: var(--color-eb-peach);
+  --color-chart-4: var(--color-eb-purple);
+  --color-chart-5: var(--color-eb-navy);
+  --color-ring: var(--color-eb-brown);
+  --color-input: rgba(104, 48, 40, 0.2);
+  --color-border: rgba(104, 48, 40, 0.2);
+  --color-destructive: rgb(220, 38, 38);
+  --color-accent-foreground: var(--color-eb-brown);
+  --color-accent: var(--color-eb-cream);
+  --color-secondary-foreground: var(--color-eb-brown);
+  --color-secondary: var(--color-eb-cream);
+  --color-popover-foreground: var(--color-eb-brown);
+  --color-popover: rgb(255, 255, 255);
+
+  --radius: 0.625rem;
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* ─── Base styles ─── */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    font-family: "ff-ernestine-pro", sans-serif;
+  }
+  body {
+    background-color: rgb(255, 238, 174);
+    color: rgb(104, 48, 40);
+    font-family: "ff-ernestine-pro", sans-serif;
+  }
+}
+
+/* ─── Earth's Best button system ─── */
+/*
+ * Buttons have two pseudo-elements:
+ *   ::before — black offset shadow (retracts on hover = "press in" effect)
+ *   ::after  — main colored bg fill (fully rounded pill, or flat-top via -flusht)
+ * Text content is naturally stacked above both via z-index.
+ */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  column-gap: 1rem;
+  padding: 0.625rem 1.5rem 0.625rem 1.875rem;
+  font-family: "Food Truck", sans-serif;
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.btn > * { position: relative; z-index: 1; }
+
+/* Shadow layer */
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: -0.25rem 0 0 -0.25rem;
+  transform: translate(0.25rem, 0.25rem);
+  border-radius: 624.938rem;
+  background-color: rgb(0 0 0);
+  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.btn:hover::before { top: 0; left: 0; }
+
+/* Main bg fill layer */
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 624.938rem;
+  border: 1px solid rgb(0 0 0);
+  transition: color 0.3s, background-color 0.3s, border-color 0.3s;
+}
+
+/* Color variants */
+.btn.-brown        { color: rgb(253 246 241); }
+.btn.-brown::after { background-color: rgb(104 48 40); }
+
+.btn.-yellow        { color: rgb(104 48 40); }
+.btn.-yellow::after { background-color: rgb(245 199 25); }
+
+.btn.-red        { color: rgb(253 246 241); }
+.btn.-red::after { background-color: rgb(196 13 60); }
+
+.btn.-blue        { color: rgb(253 246 241); }
+.btn.-blue::after { background-color: rgb(18 75 138); }
+
+/* Shape modifiers */
+.btn.-flusht::before,
+.btn.-flusht::after { border-radius: 0 0 1.5rem 1.5rem; }
+
+.btn.-flushb::before,
+.btn.-flushb::after { border-radius: 1.5rem 1.5rem 0 0; }
+
+/* Purple variant (used in Starting Solids section) */
+.btn.-purple        { color: rgb(253 246 241); }
+.btn.-purple::after { background-color: rgb(173 72 161); }
+
+/* ─── Marquee / ticker animation ─── */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 20s linear infinite;
+  white-space: nowrap;
+  display: flex;
+}
+
+/* ─── Splide carousel override — circular product cards ─── */
+.product-carousel .splide__track {
+  overflow: visible;
+}
+
+/* ─── Header transparent on scroll ─── */
+.site-header {
+  transition: background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.site-header.-out {
+  background-color: transparent !important;
+}
+
+/* ─── Fade-in on scroll (intersection observer) ─── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease both;
+}
